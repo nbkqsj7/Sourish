@@ -222,7 +222,7 @@ function App() {
 
   return (
     <div className="site-shell">
-      <div className="topline"><span><MapPin size={13} /> {t.location}</span><span className="top-right">Consultations by appointment <i>•</i> {phoneDisplay}</span></div>
+      <div className="topline"><span><MapPin size={13} /> {t.location}</span><span className="top-right">{lang === 'bn' ? 'আগে থেকে সময় নিয়ে পরামর্শ' : lang === 'hi' ? 'पूर्व निर्धारित समय पर परामर्श' : 'Consultations by appointment'} <i>•</i> {phoneDisplay}</span></div>
       <header className="header">
         <button className="brand" onClick={() => goTo('home')} aria-label="Sourish Hota home">
           <span className="brand-mark"><Sparkles size={20} /></span>
@@ -249,7 +249,7 @@ function App() {
               <button className="btn btn-gold" onClick={() => goTo('contact')}>{t.book} <ArrowUpRight size={17} /></button>
               <button className="text-link light" onClick={() => goTo('services')}>{t.explore} <ArrowRight size={17} /></button>
             </div>
-            <div className="hero-meta"><span className="meta-icon"><CalendarDays size={17}/></span><span><b>20 years of experience</b><small>Traditional astrology & palmistry</small></span></div>
+            <div className="hero-meta"><span className="meta-icon"><CalendarDays size={17}/></span><span><b>{lang === 'bn' ? '২০ বছরের অভিজ্ঞতা' : lang === 'hi' ? '20 वर्षों का अनुभव' : '20 years of experience'}</b><small>{lang === 'bn' ? 'ঐতিহ্যবাহী জ্যোতিষ ও হস্তরেখাবিদ্যা' : lang === 'hi' ? 'पारंपरिक ज्योतिष एवं हस्तरेखा' : 'Traditional astrology & palmistry'}</small></span></div>
           </div>
           <div className="hero-art" aria-label="Decorative celestial illustration">
             <div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
@@ -258,7 +258,7 @@ function App() {
             <div className="constellation c-one">✦</div><div className="constellation c-two">✧</div>
             <div className="art-caption">THE COSMOS<br/><span>AND YOUR STORY</span></div>
           </div>
-          <div className="hero-bottom"><span>01 / 05</span><span className="bottom-line"></span><span>PERSONAL CONSULTATIONS</span></div>
+          <div className="hero-bottom"><span>01 / 05</span><span className="bottom-line"></span><span>{lang === 'bn' ? 'ব্যক্তিগত পরামর্শ' : lang === 'hi' ? 'व्यक्तिगत परामर्श' : 'PERSONAL CONSULTATIONS'}</span></div>
         </section>
 
         <section className="intro section-pad" id="about">
@@ -275,14 +275,14 @@ function App() {
             {t.services.map((s, i) => <article className="service-card" key={s[0]}>
               <div className="service-top"><span className="service-icon">{iconFor(s[2])}</span><span className="service-number">0{i+1}</span></div>
               <h3>{s[0]}</h3><p>{s[1]}</p>
-              <button onClick={() => startWhatsApp(`Hello Sourish, I would like to enquire about ${s[0]}.`)} className="card-link">Enquire <ArrowUpRight size={16}/></button>
+              <button onClick={() => startWhatsApp(`Hello Sourish, I would like to enquire about ${s[0]}.`)} className="card-link">{lang === 'bn' ? 'জানুন' : lang === 'hi' ? 'पूछताछ करें' : 'Enquire'} <ArrowUpRight size={16}/></button>
             </article>)}
           </div>
         </section>
 
         <section className="methods section-pad" id="approach">
           <div className="methods-visual"><div className="mandala"><div className="mandala-inner"><Sparkles size={38}/><span>SH</span></div></div><span className="visual-note">A TRADITION OF<br/>OBSERVATION & INSIGHT</span></div>
-          <div className="methods-content"><div className="section-kicker">{t.approachEyebrow}</div><h2>{t.approachTitle}</h2><p>{t.approachText}</p><div className="method-tags">{t.methods.map(m => <span key={m}>{m}</span>)}</div><div className="note-line"><CheckCircle2 size={17}/><span>Consultation scope is confirmed with you before the appointment.</span></div></div>
+          <div className="methods-content"><div className="section-kicker">{t.approachEyebrow}</div><h2>{t.approachTitle}</h2><p>{t.approachText}</p><div className="method-tags">{t.methods.map(m => <span key={m}>{m}</span>)}</div><div className="note-line"><CheckCircle2 size={17}/><span>{lang === 'bn' ? 'অ্যাপয়েন্টমেন্টের আগে পরামর্শের বিষয় আপনার সঙ্গে নিশ্চিত করা হবে।' : lang === 'hi' ? 'अपॉइंटमेंट से पहले परामर्श का दायरा आपके साथ तय किया जाएगा।' : 'Consultation scope is confirmed with you before the appointment.'}</span></div></div>
         </section>
 
         <section className="values section-pad">
@@ -303,14 +303,14 @@ function App() {
         <section className="contact section-pad" id="contact">
           <div className="contact-info"><div className="section-kicker">{t.contactEyebrow}</div><h2>{t.contactTitle}</h2><p>{t.contactText}</p>
             <div className="contact-details">
-              <a href={`tel:+${PHONE}`}><span><Phone size={18}/></span><div><small>PHONE</small><b>{phoneDisplay}</b></div></a>
+              <a href={`tel:+${PHONE}`}><span><Phone size={18}/></span><div><small>{lang === 'bn' ? 'ফোন' : lang === 'hi' ? 'फोन' : 'PHONE'}</small><b>{phoneDisplay}</b></div></a>
               <button onClick={()=>startWhatsApp()}><span><MessageCircle size={18}/></span><div><small>WHATSAPP</small><b>Message Sourish</b></div></button>
-              <div className="detail-static"><span><MapPin size={18}/></span><div><small>LOCATION</small><b>Andheri Lokhandwala, Mumbai, India</b></div></div>
+              <div className="detail-static"><span><MapPin size={18}/></span><div><small>{lang === 'bn' ? 'ঠিকানা' : lang === 'hi' ? 'स्थान' : 'LOCATION'}</small><b>Andheri Lokhandwala, Mumbai, India</b></div></div>
             </div>
-            <div className="availability"><span className="availability-dot"></span> In-person and online consultations · Hindi & English</div>
+            <div className="availability"><span className="availability-dot"></span> {lang === 'bn' ? 'সরাসরি ও অনলাইন পরামর্শ · বাংলা, হিন্দি ও ইংরেজি' : lang === 'hi' ? 'व्यक्तिगत और ऑनलाइन परामर्श · हिंदी एवं अंग्रेज़ी' : 'In-person and online consultations · Hindi & English'}</div>
           </div>
           <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-title">Send an enquiry <span>01 — 04</span></div>
+            <div className="form-title">{lang === 'bn' ? 'পরামর্শের জন্য বার্তা পাঠান' : lang === 'hi' ? 'पूछताछ भेजें' : 'Send an enquiry'} <span>01 — 04</span></div>
             <label>{t.name}<input name="name" required placeholder="Enter your name"/></label>
             <label>{t.email}<input name="email" type="email" placeholder="you@example.com"/></label>
             <label>{t.topic}<select name="topic" required defaultValue=""><option value="" disabled>Select a consultation area</option>{['Vedic Astrology','Kundli Analysis / Matching','Palmistry','Career / Business','Marriage / Relationships','Numerology / Vastu','Other enquiry'].map(x=><option key={x}>{x}</option>)}</select></label>
